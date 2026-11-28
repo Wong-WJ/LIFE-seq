@@ -10,7 +10,7 @@ Each figure folder contains an annotated notebook, a figure guide and a `data/` 
 |---|---|---|
 | [Figure 3](Figure%203/README.md) | Fig. 3h, j–k, m–n | Anatomical annotation, cell2location, spatial expression profiles and sample correlations |
 | [Figure 4](Figure%204/README.md) | Fig. 4g–i; Extended Data Fig. 1c–g and Fig. 2a–e | Section–Replica differential expression, marker distributions, GO enrichment, detection and spatial profiles |
-| [Figure 5](Figure%205/README.md) | Fig. 5b–j; Supplementary Figs. S8c, S9 and S10 | Ten-capture PCA, temporal modules, UMAP/spatial clusters, composition and differential expression |
+| [Figure 5](Figure%205/README.md) | Fig. 5b–j; Supplementary Figs. S8c, S9 and S10 | Ten-capture PCA, temporal patterns, UMAP/spatial clusters, composition and differential expression |
 | [Figure 6](Figure%206/README.md) | Fig. 6a–n; Extended Data Figs. 3–4; Supplementary Fig. S11 | RCTD/C-SIDE, spatial autocorrelation, gene networks and M02 activity |
 
 Panels shared between a main and an extended/supplementary figure are generated once. Each figure guide maps notebook sections to manuscript panels.
@@ -60,7 +60,7 @@ In Figure 5 and Figure 6, `INPUT_H5AD` defaults to `../../merged_10_LIFEseq.h5ad
 
 Figure 3 and Figure 4 describe their optional `raw_data/` layouts in their own guides. Their `input_provenance.csv` files identify source objects and checksums; `panel_sources.csv` records the source-analysis cells. These indices are provenance records, not additional runtime inputs to download.
 
-The included tables contain both measurements and fitted analysis results. Figure 5 uses saved UMAP/Leiden assignments, module membership and limma-voom/GO statistics. Figure 6 uses fitted RCTD/C-SIDE outputs, transferred region labels, network coordinates and PC1 loadings. These stages are represented by their fitted results rather than retrained by the plotting notebooks. Count-based normalization, summary statistics and spatial calculations are implemented in the notebooks.
+The included tables contain both measurements and fitted analysis results. Figure 5 uses saved UMAP/Leiden assignments, pattern membership and limma-voom/GO statistics. Figure 6 uses fitted RCTD/C-SIDE outputs, transferred region labels, network coordinates and PC1 loadings. These stages are represented by their fitted results rather than retrained by the plotting notebooks. Count-based normalization, summary statistics and spatial calculations are implemented in the notebooks.
 
 ## Python environment
 
@@ -77,7 +77,7 @@ Use this environment as the notebook kernel. Each notebook also displays its sof
 
 - **Measurement scales:** raw counts, normalized expression and regressed/scaled expression are identified in each section and figure guide. Negative scaled values and missing estimates have different meanings from zero expression.
 - **Experimental units:** the ten longitudinal captures in Figures 5–6 were collected from one mouse. Captures, spots and reference cells are different observational units; the figure guides specify which unit is summarized.
-- **Module names:** Figure 5's five temporal modules and Figure 6's six coexpression modules are separate analyses.
+- **Labels:** Figure 5 uses temporal patterns `P1`–`P5` and ten-capture expression clusters `C1`–`C6`. Figure 6 uses SCC reference clusters `S0`–`S10` (injury region `S1`) and coexpression modules `M01`–`M06`; its outer-ring `C1`–`C6` labels and colors match Figure 5. Extended Data Figure 4 uses the same SCC labels.
 - **Outputs:** default runs display figures inline. Figure 3 and Figure 4 also support optional PDF/SVG/PNG export through `LIFESEQ_FIGURE_OUTPUT`.
 
 中文说明：本仓库按图号组织代码，每个cell均包含简要中英文说明。图3j/k和图4所列面板可直接使用随附数据运行；图5、图6需另行放置共同的h5ad。各文件夹的README提供面板对应、输入字段、分析方法和运行开关。

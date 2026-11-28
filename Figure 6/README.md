@@ -23,10 +23,10 @@ The SCC reference section is identified as `WSC` in the data tables. It contains
 |---|---|
 | `spatial_metadata.csv.gz` | Spot/sample IDs, native and plotting coordinates, QC fields, six module scores and expression-cluster labels. |
 | `WSC_reference_spots.csv.gz` | SCC reference coordinates, region labels, 29 RCTD weights, UMAP and registered H&E pixel positions. |
-| `D2_reference_spots.csv.gz` | D2-1 coordinates, transferred regions, 29 RCTD weights, projected UMAP and C1 distances. |
+| `D2_reference_spots.csv.gz` | D2-1 coordinates, transferred regions, 29 RCTD weights, projected UMAP and S1 distances. |
 | `reference_celltype_palette.csv` | Mapping of the 29 RCTD class IDs to cell-type names and colors. |
 | `reference_region_palette.csv` | Reference-region labels, colors and H&E interpretations. |
-| `RCTD_distance_profile_reference.csv` | Mean RNA contributions and RNA-weight totals by C1 distance band. |
+| `RCTD_distance_profile_reference.csv` | Mean RNA contributions and RNA-weight totals by S1 distance band. |
 | `CSIDE_results.csv.gz` | The full fitted gene–class test table, effect sizes, P values and display classifications. |
 | `CSIDE_predictions.csv.gz` | Fitted expression by cell class and distance band, with convergence and eligibility fields. |
 | `CSIDE_selected_genes.csv` | Gene–class pairs selected for the expression heatmap and reference dot plot. |
@@ -67,9 +67,9 @@ The notebook was run with Python 3.10. Package versions are listed in its final 
 | Analysis | Manuscript panel |
 |---|---|
 | SCC/D2 RCTD colored dot density | Fig. 6a |
-| H&E, reference regions and C1 overlay | Fig. 6b; Extended Data Fig. 4c |
+| H&E, reference regions and S1 overlay | Fig. 6b; Extended Data Fig. 4c |
 | Reference UMAP, D2 projection and transferred regions | Fig. 6c–e |
-| Continuous and binned distance to C1 | Fig. 6f |
+| Continuous and binned distance to S1 | Fig. 6f |
 | Five-class C-SIDE volcano and predicted-expression heatmap | Fig. 6g–h |
 | D3–D0 expression change versus change in Moran's I | Fig. 6i |
 | Hmox1, Lyz2, Spp1 and Vim spatial expression across ten captures | Fig. 6j; Extended Data Fig. 3a |
@@ -80,16 +80,16 @@ The notebook was run with Python 3.10. Package versions are listed in its final 
 | Ddn/Timp2 spatial expression | Extended Data Fig. 3b |
 | Full A/B-strong gene Moran heatmap and GO enrichment | Extended Data Fig. 3c–d |
 | Six-class RCTD spatial maps in SCC and D2 | Extended Data Fig. 4a–b |
-| RNA composition across C1 distance bands | Extended Data Fig. 4d |
+| RNA composition across S1 distance bands | Extended Data Fig. 4d |
 | Single-cell reference expression of C-SIDE candidates | Extended Data Fig. 4e |
-| M02 activity with C1 boundary and distance profile | Extended Data Fig. 4f–g |
+| M02 activity with S1 boundary and distance profile | Extended Data Fig. 4f–g |
 | M02 spatial activity across ten captures | Fig. S11 |
 
 ## Key methods
 
 - **Expression:** normalize each spot to 10,000 counts using its full library, then apply `log1p`. Figure 6k averages all spots, including zeros, within each capture. Gene maps use shared pooled 1st–99th percentile color limits.
 - **Spatial autocorrelation:** calculate Moran's I from log-normalized expression using row-normalized four-neighbor graphs within each capture. The D3–D0 comparison retains 18,161 genes. A genes have log2FC ≥ 1 and ΔMoran > 0; B genes have |log2FC| < 0.25 and ΔMoran > 0. Strong highlighting additionally requires ΔMoran in the top 10% of retained genes, yielding 938 A and 136 B genes.
-- **RCTD and reference transfer:** use the included 29-class RNA weights and transferred labels. Dot-density views display 15 selected classes with deterministic jitter; the dots represent relative RNA signal rather than measured cell positions or counts. The D2 C1 region contains 59 spots. Distances use the nearest C1 spot center, and proximity is `exp(-distance / 5)`. Composition bars include all 29 classes in the denominator.
+- **RCTD and reference transfer:** use the included 29-class RNA weights and transferred labels. Dot-density views display 15 selected classes with deterministic jitter; the dots represent relative RNA signal rather than measured cell positions or counts. The D2 S1 region contains 59 spots. Distances use the nearest S1 spot center, and proximity is `exp(-distance / 5)`. Composition bars include all 29 classes in the denominator.
 - **C-SIDE:** use fitted continuous-proximity effects and predictions. BH correction is evaluated on the complete cell-class test families before technical-gene display exclusions. Significance requires q < 0.01 and |natural-log effect| ≥ 0.4. Heatmap black dots denote significant gene–class tests in the continuous model; gray cells indicate unavailable predictions.
 - **Coexpression modules:** use six module assignments, PC1 loadings and the gene embedding from a signed-TOM network with power 9. Project module activity from the count matrix and standardize with equal total weight per capture. The overview includes 13,795 genes and 471 displayed edges. The M02 detail uses 15 hubs, with edges selected by maximum spanning tree plus the strongest 20% of hub-pair TOM values.
 - **GO enrichment:** module enrichment uses hypergeometric tests and global BH correction across the complete six-module term family. A/B enrichment uses archived g:Profiler adjusted P values. Graph and hit-set redundancy filters select displayed terms without re-correcting the display subset.
@@ -99,6 +99,8 @@ The ten LIFE-seq captures were collected from one mouse. D2 distance profiles de
 
 ## Data conventions
 
-`spot_id` joins spatial tables to observations; `gene` or `gene_id` joins gene tables. Native spatial distances are in grid spacings, and `HE_pixel_x`/`HE_pixel_y` are registered image pixels. `WSC` is the data identifier for the SCC reference section. RCTD weights sum to one across the 29 classes per spot; percentages are obtained by multiplying by 100. Coexpression modules `M01`–`M06` are distinct from the five temporal modules in Figure 5.
+`spot_id` joins spatial tables to observations; `gene` or `gene_id` joins gene tables. Native spatial distances are in grid spacings, and `HE_pixel_x`/`HE_pixel_y` are registered image pixels. `WSC` is the data identifier for the SCC reference section. RCTD weights sum to one across the 29 classes per spot; percentages are obtained by multiplying by 100. Coexpression modules `M01`–`M06` are distinct from the five temporal patterns `P1`–`P5` in Figure 5.
 
 Blank numeric entries indicate unavailable or inapplicable estimates, such as undefined Moran values or failed C-SIDE predictions; they are not expression zeros. C-SIDE heatmaps use `converged`, `error_flag` and finite-value checks, while GO tables can have empty overlap-gene lists for zero-hit terms.
+
+Display labels follow the manuscript: SCC reference clusters are `S0`–`S10`, with `S1` marking the injury-associated region; ten-capture expression clusters are `C1`–`C6`, using the Figure 5 palette; coexpression modules remain `M01`–`M06`. The same SCC labels apply to Extended Data Figure 4. Input keys (`WSC_C0`–`WSC_C10`, `is_C1`, `C1_proximity`, and the `C1` distance band) and archived table labels (`L1`–`L6`) are retained; the plotting code maps their display labels without changing assignments or measurements.
